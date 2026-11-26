@@ -1,3 +1,4 @@
+#Requires -Version 7.0
 # This script will list all licensed users that have not signed in within the last 30 days.
 
 function Protect-CsvCell {
@@ -99,7 +100,6 @@ $Results |
     } |
     Export-Csv `
         -Path ".\InactiveLicensedUsers.csv" `
-        -NoTypeInformation `
         -Encoding UTF8
 
 $Results |

@@ -1,3 +1,4 @@
+#Requires -Version 7.0
 #Requires -Modules MicrosoftTeams
 <#
 .SYNOPSIS
@@ -167,7 +168,7 @@ $findings | ForEach-Object {
     $row = [ordered]@{}
     foreach ($property in $_.PSObject.Properties) { $row[$property.Name] = Protect-CsvCell $property.Value }
     [pscustomobject]$row
-} | Export-Csv -Path $OutputPath -NoTypeInformation -Encoding utf8
+} | Export-Csv -Path $OutputPath -Encoding utf8
 $findings | Format-Table Setting, Value, Advice -Wrap | Out-String -Width 200 | Write-Host
 
 $todo = @($findings | Where-Object Advice)

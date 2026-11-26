@@ -1,3 +1,4 @@
+#Requires -Version 7.0
 #Requires -Modules Microsoft.Graph.Authentication
 <#
 .SYNOPSIS
@@ -322,7 +323,7 @@ $findings | ForEach-Object {
     $row = [ordered]@{}
     foreach ($property in $_.PSObject.Properties) { $row[$property.Name] = Protect-CsvCell $property.Value }
     [pscustomobject]$row
-} | Export-Csv -Path $OutputPath -NoTypeInformation -Encoding utf8
+} | Export-Csv -Path $OutputPath -Encoding utf8
 $checked = "Checked $publicCount public team(s) and group(s) and $searchMatches file(s) that matched the search words"
 if (-not $SkipLibraryScan) { $checked += ", and scanned $scanned item(s) in document libraries" }
 Write-Host "$checked."

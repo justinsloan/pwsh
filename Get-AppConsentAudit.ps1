@@ -309,7 +309,7 @@ if ($OutputPath) {
             $row = [ordered]@{}
             foreach ($property in $_.PSObject.Properties) { $row[$property.Name] = Protect-CsvCell $property.Value }
             [pscustomobject]$row
-        } | Export-Csv -Path $OutputPath -NoTypeInformation
+        } | Export-Csv -Path $OutputPath
     }
     Write-Host "`nFull report saved to $OutputPath" -ForegroundColor Cyan
 }

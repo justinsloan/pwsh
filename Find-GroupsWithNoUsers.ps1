@@ -1,3 +1,4 @@
+#Requires -Version 7.0
 # This script will find all groups in the tenant with no users, and show whether each one
 # still has other members (devices, contacts, service principals or other groups).
 
@@ -52,5 +53,5 @@ $Results | ForEach-Object {
     $Row = [ordered]@{}
     foreach ($Property in $_.PSObject.Properties) { $Row[$Property.Name] = Protect-CsvCell $Property.Value }
     [PSCustomObject]$Row
-} | Export-Csv "./EmptyEntraGroups.csv" -NoTypeInformation
+} | Export-Csv "./EmptyEntraGroups.csv"
 $Results | Format-Table DisplayName, UserCount, MemberCount, HasMembers, GroupId -AutoSize

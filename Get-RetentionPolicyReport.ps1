@@ -1,3 +1,4 @@
+#Requires -Version 7.0
 #Requires -Modules ExchangeOnlineManagement
 <#
 .SYNOPSIS
@@ -216,7 +217,7 @@ $report | ForEach-Object {
     $row = [ordered]@{}
     foreach ($property in $_.PSObject.Properties) { $row[$property.Name] = Protect-CsvCell $property.Value }
     [pscustomobject]$row
-} | Export-Csv -Path $OutputPath -NoTypeInformation -Encoding utf8
+} | Export-Csv -Path $OutputPath -Encoding utf8
 $report | Format-Table Name, Type, Status, Does -Wrap | Out-String -Width 200 | Write-Host
 Write-Host "Found $($report.Count) policies. Full details, including what each one covers, are in $OutputPath"
 

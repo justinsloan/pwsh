@@ -103,7 +103,7 @@ try {
             }
         })
 
-    $holds | Export-Csv -Path $OutputPath -NoTypeInformation
+    $holds | Export-Csv -Path $OutputPath
     Write-Host "Found $($holds.Count) mailbox(es) on Litigation Hold. Exported to $OutputPath" -ForegroundColor Green
 }
 catch {

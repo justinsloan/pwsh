@@ -157,7 +157,7 @@ $safeInactive = foreach ($row in $inactive) {
     }
     [pscustomobject]$copy
 }
-$safeInactive | Export-Csv -LiteralPath $inactiveFile -NoTypeInformation
+$safeInactive | Export-Csv -LiteralPath $inactiveFile
 
 Write-Host ''
 Write-Host 'Created:'
